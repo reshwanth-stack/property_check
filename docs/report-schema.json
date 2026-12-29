@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HomeCheck AI Condition Report Export v2.0",
+  "type": "object",
+  "required": ["schema_version", "application", "generated_at", "property", "findings", "approval", "disclaimer"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "2.0" },
+    "application": { "type": "string", "const": "HomeCheck AI" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "property": {
+      "type": "object",
+      "properties": {
+        "report_id": { "type": "integer" },
+        "property_code": { "type": "string" },
+        "version": { "type": "integer" },
+        "template": { "type": "string", "enum": ["Residential", "Commercial", "Rental Handover", "Maintenance Check"] },
+        "address": { "type": "string" },
+        "coordinates": { "type": ["object", "null"] },
+        "elevation": { "type": ["object", "null"] },
+        "street_view_context": { "type": "object" },
+        "nearby_places": { "type": "array" }
+      }
+    },
+    "form_fields": { "type": "object" },
+    "summary": { "type": "object" },
+    "photos": { "type": "array" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["category", "observation", "condition_rating", "severity", "urgency", "confidence_score", "source_type", "verification_status"],
+        "properties": {
+          "category": { "type": "string" },
+          "observation": { "type": "string" },
+          "explanation": { "type": "string" },
+          "condition_rating": { "type": "string", "enum": ["Excellent", "Good", "Fair", "Poor", "Critical", "Unknown"] },
+          "severity": { "type": "string", "enum": ["None", "Minor", "Moderate", "Major", "Critical", "Unknown"] },
+          "urgency": { "type": "string", "enum": ["Routine", "Monitor", "Soon", "Immediate", "Unknown"] },
+          "confidence_score": { "type": "number", "minimum": 0, "maximum": 1 },
+          "supporting_photo_ids": { "type": "array", "items": { "type": "string" } },
+          "recommended_action": { "type": "string" },
+          "source_type": { "type": "string", "enum": ["Visual Observation", "Map-Derived Context", "AI Inference", "User-Entered"] },
+          "verification_status": { "type": "string" },
+          "verify_on_site": { "type": "boolean" },
+          "inspector_notes": { "type": "string" }
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "properties": {
+        "inspector_name": { "type": "string" },
+        "inspector_comments": { "type": "string" },
+        "is_approved": { "type": "boolean" },
+        "approved_at": { "type": ["string", "null"] },
+        "status": { "type": "string" }
+      }
+    },
+    "ai_model_used": { "type": "string" },
+    "disclaimer": { "type": "string" }
+  }
+}
